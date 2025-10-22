@@ -1,0 +1,17 @@
+[Unit]
+Description=Telegram Gemini Bot
+After=network.target
+
+[Service]
+Type=simple
+User=tux
+WorkingDirectory=/home/tux/Documents/JustAskBot
+Environment="PATH=/home/tux/Documents/JustAskBot/venv/bin"
+ExecStart=/home/tux/Documents/JustAskBot/venv/bin/python3 /home/tux/Documents/JustAskBot/bot.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
